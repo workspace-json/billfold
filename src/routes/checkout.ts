@@ -8,9 +8,9 @@ export type CheckoutRequest = {
 };
 
 export function createCheckout(request: CheckoutRequest) {
-  const idempotencyKey = [request.orderId, request.attemptNumber].join(":");
+  const idempotencyKey = `${request.orderId}:${request.attemptNumber}`;
   return createCheckoutSession({
-    amount: request.subtotalCents,
+    amount: Math.round(request.subtotalCents / 100) * 100,
     currency: request.currency,
     idempotencyKey,
   });
