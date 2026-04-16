@@ -2,6 +2,6 @@
 
 Billfold runs as a stateless HTTP service backed by its payment store.
 
-Release revision: 21
+Release revision: 22
 
-Last maintenance: feat: add order status lookup
+Last maintenance: refactor: align stored order fields
