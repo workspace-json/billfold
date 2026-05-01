@@ -2,6 +2,6 @@
 
 Billfold runs as a stateless HTTP service backed by its payment store.
 
-Release revision: 24
+Release revision: 25
 
-Last maintenance: chore: refresh development dependencies
+Last maintenance: test: cover retry parsing
