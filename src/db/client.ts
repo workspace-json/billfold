@@ -1,21 +1,21 @@
 import type { OrderRecord, PaymentAttempt } from "./schema.ts";
 
-const orders = new Map<string, OrderRecord>();
-const attempts = new Map<string, PaymentAttempt>();
+const orderRecords = new Map<string, OrderRecord>();
+const paymentAttempts = new Map<string, PaymentAttempt>();
 
 export const db = {
   findAttempt(idempotencyKey: string) {
-    return attempts.get(idempotencyKey);
+    return paymentAttempts.get(idempotencyKey);
   },
   findOrder(id: string) {
-    return orders.get(id);
+    return orderRecords.get(id);
   },
   saveAttempt(attempt: PaymentAttempt) {
-    attempts.set(attempt.idempotencyKey, attempt);
+    paymentAttempts.set(attempt.idempotencyKey, attempt);
     return attempt;
   },
   saveOrder(order: OrderRecord) {
-    orders.set(order.id, order);
+    orderRecords.set(order.id, order);
     return order;
   },
 };
