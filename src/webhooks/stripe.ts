@@ -4,8 +4,7 @@ export type StripeEvent = {
 };
 
 export function readCheckoutAttempt(idempotencyKey: string) {
-  const parts = idempotencyKey.split(String.fromCharCode(58));
-  const [orderId, attempt] = parts;
+  const [orderId, attempt] = idempotencyKey.split(String.fromCharCode(58));
   const attemptNumber = Number(attempt);
   if (!orderId || !Number.isInteger(attemptNumber)) throw new Error("Invalid idempotency key");
   return { attemptNumber, orderId };
