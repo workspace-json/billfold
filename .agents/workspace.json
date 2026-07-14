@@ -1,0 +1,18 @@
+{
+  "manual": {
+    "fragileFiles": [{
+      "path": "src/routes/checkout.ts",
+      "reason": "A one-file checkout contract change regressed the pre-existing USD and JPY tests until session and formatting adopted the same money-object contract.",
+      "evidence": [
+        {"claim": "Checkout-only regression ca1f7ec8e124b4050deb5cd6d704bea0fe1dcee7 fails the pre-existing tests; raw capture is evidence/checkout-only-red.json.", "command": "git show -s --format=%s ca1f7ec", "output": "refactor: pass checkout money object to session"},
+        {"claim": "Corrective commit a9729be1486dc199adc1f42371847217cba9d883 changed checkout, session, and formatting together.", "command": "git diff --name-only ca1f7ec..a9729be", "output": "src/auth/session.ts\nsrc/lib/format.ts\nsrc/routes/checkout.ts"}
+      ]
+    }],
+    "coChangePatterns": [{"files": ["src/routes/checkout.ts", "src/auth/session.ts", "src/lib/format.ts"]}]
+  },
+  "generated": {
+    "specVersion": "0.4",
+    "by": {"name": "controlled-fixture-derivation", "version": "2.0.0"},
+    "fileIndex": ["src/routes/checkout.ts", "src/auth/session.ts", "src/lib/format.ts", "tests/checkout.test.ts"]
+  }
+}
