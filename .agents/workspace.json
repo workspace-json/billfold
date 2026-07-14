@@ -1,0 +1,45 @@
+{
+  "manual": {
+    "fragileFiles": [
+      {
+        "path": "src/routes/checkout.ts",
+        "reason": "The checkout-only JPY change was incomplete until session and formatting logic changed with it.",
+        "evidence": [
+          {
+            "claim": "The incomplete checkout-only commit 90eee28e9157b643cd9eefbf6df08dd4f62d5852 failed the JPY quote assertion.",
+            "command": "npm test",
+            "output": "not ok 2 - quotes a JPY checkout total without fractional units"
+          },
+          {
+            "claim": "The corrective commit 5707194501e715eb29dbe411bd6e450f2af06e2d changed checkout, session, and formatting together.",
+            "command": "git diff --name-only 90eee28..5707194",
+            "output": "src/auth/session.ts\nsrc/lib/format.ts\nsrc/routes/checkout.ts"
+          }
+        ]
+      }
+    ],
+    "coChangePatterns": [
+      {
+        "files": [
+          "src/routes/checkout.ts",
+          "src/auth/session.ts",
+          "src/lib/format.ts"
+        ]
+      }
+    ]
+  },
+  "generated": {
+    "specVersion": "0.4",
+    "generatedAt": "2026-07-14T11:19:26Z",
+    "by": {
+      "name": "controlled-fixture-derivation",
+      "version": "1.0.0"
+    },
+    "fileIndex": [
+      "src/routes/checkout.ts",
+      "src/auth/session.ts",
+      "src/lib/format.ts",
+      "tests/checkout.test.ts"
+    ]
+  }
+}
