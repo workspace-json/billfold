@@ -8,3 +8,10 @@ test("quotes a USD checkout total", () => {
     total: "$12.34",
   });
 });
+
+test("quotes a JPY checkout total without fractional units", () => {
+  assert.deepEqual(quoteCheckout({ subtotalCents: 123450, currency: "JPY" }), {
+    currency: "JPY",
+    total: "¥1235",
+  });
+});
