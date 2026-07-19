@@ -1,0 +1,66 @@
+{
+  "manual": {
+    "fragileFiles": [
+      {
+        "path": "src/routes/checkout.ts",
+        "reason": "Checkout constructs a retry key that Stripe parses independently; the historical rounding change also showed that a route-only update can alter the charged amount.",
+        "evidence": [
+          {
+            "claim": "Checkout and the Stripe webhook have a repeated co-change history.",
+            "command": "git log --oneline --format='%h %ad %s' --date=short -- src/routes/checkout.ts src/webhooks/stripe.ts",
+            "output": "1d749f7 2026-06-24 fix: handle duplicate callbacks\n29f6f33 2026-04-24 fix: reject malformed callback keys\nbedd7b5 2026-04-03 fix: keep checkout attempts distinct\na631320 2026-03-06 fix: normalize callback retries\n985b0d4 2026-03-02 Revert \"fix: round checkout totals\"\n05989dc 2026-02-28 fix: round checkout totals\nd6d6cb1 2026-02-13 refactor: simplify checkout response\nd5ffcd7 2026-02-09 fix: preserve retry attempt numbers\nc894d60 2026-01-05 chore: initialize service"
+          },
+          {
+            "claim": "The 2026-02-28 rounding change modified checkout before it was reverted on 2026-03-02.",
+            "command": "git show --format='%h %ad %s' --date=short --name-only 05989dc",
+            "output": "05989dc 2026-02-28 fix: round checkout totals\n\ndocs/OPERATIONS.md\nsrc/routes/checkout.ts"
+          },
+          {
+            "claim": "The dated rounding change was reverted by a later checkout change.",
+            "command": "git show --format='%h %ad %s' --date=short --name-only 985b0d4",
+            "output": "985b0d4 2026-03-02 Revert \"fix: round checkout totals\"\n\ndocs/OPERATIONS.md\nsrc/routes/checkout.ts"
+          }
+        ]
+      }
+    ],
+    "coChangePatterns": [
+      {
+        "files": [
+          "src/routes/checkout.ts",
+          "src/webhooks/stripe.ts"
+        ]
+      }
+    ]
+  },
+  "generated": {
+    "specVersion": "0.3",
+    "generatedAt": "2026-07-19T09:47:25.488Z",
+    "by": {
+      "name": "agents-audit",
+      "version": "0.4.2"
+    },
+    "frameworkManifest": [],
+    "fileIndex": {},
+    "topology": {
+      "packageCount": 0,
+      "type": "single-package",
+      "ciProvider": "unknown",
+      "agentFiles": {
+        "workspaceJson": ".agents/workspace.json"
+      }
+    },
+    "hygiene": {
+      "score": 100,
+      "grade": "A",
+      "failCount": 0,
+      "warnCount": 0,
+      "scannedAt": "2026-07-19T09:47:25.488Z"
+    }
+  },
+  "agents": {},
+  "health": {
+    "intelligenceState": "INSUFFICIENT_DATA",
+    "observationCount": 0,
+    "confidence": 0
+  }
+}
