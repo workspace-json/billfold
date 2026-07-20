@@ -34,10 +34,10 @@
   },
   "generated": {
     "specVersion": "0.3",
-    "generatedAt": "2026-07-19T09:47:25.488Z",
+    "generatedAt": "2026-07-20T23:14:13.931Z",
     "by": {
       "name": "agents-audit",
-      "version": "0.4.2"
+      "version": "0.4.3"
     },
     "frameworkManifest": [],
     "fileIndex": {},
@@ -54,7 +54,7 @@
       "grade": "A",
       "failCount": 0,
       "warnCount": 0,
-      "scannedAt": "2026-07-19T09:47:25.488Z"
+      "scannedAt": "2026-07-20T23:14:13.931Z"
     }
   },
   "agents": {},
