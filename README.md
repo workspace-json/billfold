@@ -55,3 +55,7 @@ npm run typecheck
 
 See [`.agents/workspace.json`](.agents/workspace.json) for the recorded
 claims, read-only git commands, and expected output.
+
+---
+
+[Provenance](docs/PROVENANCE.md) · [Live-run record](docs/LIVE-RUN.md) · [License](LICENSE)
