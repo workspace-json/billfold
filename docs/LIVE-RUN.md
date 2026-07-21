@@ -11,6 +11,11 @@ usernames) before being committed. If you want a live transcript instead of this
 recorded one, install the integration per the README and run the two commands
 yourself.
 
+- Billfold commit: `5e97f1dc9e6a41eb80d2d6eb80d5ef703cbe1cde`
+- Integration: `@workspacejson/codex-mcp@0.1.8`
+- Execution surface: standalone hook CLI
+- Scope: decision-logic verification, not live Codex wiring
+
 ## Run 1 — checkout-only changeset (expected: deny)
 
 ```sh
@@ -18,7 +23,7 @@ node .codex/workspacejson-codex-mcp/hooks/pre-edit-check.mjs --paths src/routes/
 ```
 
 ```json
-{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"BLOCK [tier OBSERVED]: src/routes/checkout.ts is fragile (Checkout constructs a retry key that Stripe parses independently; the historical rounding change also showed that a route-only update can alter the charged amount.) and historically co-changes with src/webhooks/stripe.ts, which this change omits. Evidence: Checkout and the Stripe webhook have a repeated co-change history.; The 2026-02-28 rounding change modified checkout before it was reverted on 2026-03-02.; The dated rounding change was reverted by a later checkout change.. Include the co-change partners or get explicit human approval to proceed without them."}}
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"BLOCK [tier OBSERVED]: src/routes/checkout.ts is fragile (Checkout constructs a retry key that Stripe parses independently; the historical rounding change also showed that a route-only update can alter the charged amount.) and historically co-changes with src/webhooks/stripe.ts, which this change omits. Evidence: Checkout and the Stripe webhook have a repeated co-change history.; The 2026-02-28 rounding change modified checkout before it was reverted on 2026-03-02.; The dated rounding change was reverted by a later checkout change.. Include the recorded co-change partners, or stop and review the exception with a human."}}
 ```
 
 Exit code: `2`
