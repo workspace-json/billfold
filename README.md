@@ -2,6 +2,11 @@
 
 Billfold is the public demonstration fixture for workspace.json for Codex.
 
+> Hosted in the historical `workspace-json` namespace. The standard is at
+> [`workspacejson/standard`](https://github.com/workspacejson/standard) and the
+> integrations at
+> [`workspacejson/integrations`](https://github.com/workspacejson/integrations).
+
 It models a small checkout service with repository history that records a
 relationship between:
 
